@@ -7,6 +7,7 @@ import com.example.massbookerbe.entity.Appointment;
 
 
 public interface AppointmentService {
+	Appointment findById(long id);
 	List<Appointment> findAll();
 	Appointment save(Appointment appt);
 }

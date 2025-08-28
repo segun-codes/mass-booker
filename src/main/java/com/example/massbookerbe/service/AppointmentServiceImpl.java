@@ -1,6 +1,7 @@
 package com.example.massbookerbe.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -26,5 +27,18 @@ public class AppointmentServiceImpl implements AppointmentService {
 	@Override
 	public Appointment save(Appointment appt) {
 		return apptDAO.save(appt);
+	}
+
+	@Override
+	public Appointment findById(long id) {
+		Appointment appointment = null;
+		
+		Optional<Appointment> option = apptDAO.findById(id);
+		
+		if(option.isPresent()) {
+			appointment = option.get();
+		}
+		
+		return appointment;
 	}
 }
